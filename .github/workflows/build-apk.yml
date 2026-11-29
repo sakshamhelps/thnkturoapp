@@ -36,7 +36,12 @@ jobs:
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Restore release keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d ' \r\n' | base64 -d > my-upload-key.jks
+
+      - name: Check release keystore
+        run: |
+          ls -l my-upload-key.jks
+          keytool -list -keystore my-upload-key.jks -storepass "${{ secrets.STORE_PASSWORD }}" -alias upload
 
       - name: Build signed release APK
         env:
