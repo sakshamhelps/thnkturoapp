@@ -1,0 +1,1299 @@
+# THINKTURO — COMPLETE PRODUCT, DESIGN & DEVELOPMENT SPECIFICATION
+
+Build a complete, polished, mobile-first Android-compatible application called **ThinkTuro**, an interactive AI learning adventure developed by BYREX.
+
+I want you to actually build the application, not merely create a plan, wireframe, landing page, or static UI mockup.
+
+This project is a gamified AI education application inspired by the engagement and progression mechanics of language-learning games, but with its own original identity, gameplay, design system, characters, storytelling, and learning experience.
+
+I will provide my own ThinkTuro logo later. Until then, create a clean logo placeholder area that can easily be replaced with my official logo asset. Do not invent, permanently finalize, or replace my branding with an AI-generated logo.
+
+I also want to connect Firebase to this project. Use the available Firebase integration/setup flow to connect the project to Firebase, and implement the required Firebase functionality. If a step requires me to authorize, select a Firebase project, configure credentials, or manually complete something in the console, tell me exactly what I need to do. Never fabricate a successful Firebase connection.
+
+---
+
+# 1. PRODUCT VISION
+
+ThinkTuro makes learning Artificial Intelligence feel like an adventure game.
+
+The player enters an unknown universe, meets a robot companion named Turo, explores seven worlds, learns AI concepts through interactive stories, solves puzzles, completes challenges, earns XP, unlocks achievements, builds streaks, and eventually graduates after completing the entire learning journey.
+
+The experience should be engaging enough that players return because they genuinely enjoy the game, not because they are forced to study.
+
+The core journey:
+
+MEET TURO
+→ CREATE PLAYER IDENTITY
+→ EXPLORE THE WORLDS
+→ LEARN AI
+→ SOLVE PUZZLES
+→ COMPLETE CHAPTERS
+→ EARN XP AND REWARDS
+→ COMPLETE QUESTS
+→ MASTER ALL SEVEN UNITS
+→ COMPLETE THE FINAL QUEST
+→ GRADUATE
+→ RECEIVE A PERSONALIZED CERTIFICATE
+→ UNLOCK THE AI CREATOR ERA
+
+The app must have meaningful content and working functionality throughout.
+
+---
+
+# 2. PLATFORM & TECHNOLOGY
+
+Build a mobile-first application designed primarily for Android phones.
+
+Use a modern, maintainable architecture supported by Google AI Studio.
+
+Preferred technology direction:
+- React and TypeScript if using a web-based mobile app architecture.
+- Component-based UI.
+- Reusable design system.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage when necessary.
+- Firebase AI Logic or an appropriate secured AI integration for AI-powered Turo interactions, if supported and configured.
+- Appropriate PDF/image generation technology for certificates.
+- Local persistence for offline and guest progress where practical.
+
+If Google AI Studio is using a different native project architecture, use the best supported architecture rather than forcing incompatible technologies.
+
+The app must be designed for Android mobile use, with responsiveness for different screen sizes.
+
+Avoid unnecessary dependencies, fragile architecture, fake integrations, hardcoded secrets, and unmaintainable code.
+
+---
+
+# 3. VISUAL DESIGN & ART DIRECTION
+
+ThinkTuro must look like an actual premium adventure game.
+
+## Visual direction
+
+- Beautiful 3D-inspired game environments.
+- Colorful floating worlds.
+- Atmospheric lighting.
+- Deep navy, indigo, purple, cyan, teal, and carefully selected warm accents.
+- Premium typography.
+- Clean layouts.
+- Smooth transitions.
+- Animated environments.
+- Character-driven UI.
+- Soft shadows and depth.
+- Rounded but mature interface elements.
+- Carefully designed icons.
+- Visually interesting world maps.
+- High-quality progress animations.
+- Tactile button feedback.
+- Responsive touch interactions.
+
+The UI must feel polished, coherent, and intentional.
+
+Do not make it look like:
+- A school management app.
+- A generic LMS.
+- An admin dashboard.
+- A website template.
+- A chatbot with a bottom navigation bar.
+- A collection of boring cards.
+- A childish cartoon app.
+- A Duolingo clone.
+
+Do not overuse cards, gradients, glow, glass effects, or neon.
+
+Use different visual environments and layouts for different sections.
+
+The Home screen should feel alive.
+The Worlds section should feel like exploration.
+The Learning experience should feel focused.
+The Quests section should feel rewarding.
+The Profile should feel like a player's identity.
+The graduation ceremony should feel like a major game event.
+
+---
+
+# 4. TURO — THE CENTRAL COMPANION
+
+Turo is the central character of ThinkTuro.
+
+Turo is a friendly, curious, clever, funny, adventurous, slightly chaotic robot.
+
+Personality:
+- Curious.
+- Playful.
+- Clever.
+- Occasionally sarcastic.
+- Friendly.
+- Expressive.
+- Encouraging.
+- Slightly dramatic.
+- Never cruel.
+- Never shames the player.
+
+Turo must not be a static mascot.
+
+Design the character system so Turo can have:
+- Idle animation.
+- Blinking.
+- Talking.
+- Thinking.
+- Excitement.
+- Confusion.
+- Celebrating.
+- Surprised reactions.
+- Sleeping.
+- Walking.
+- Different expressions.
+- Contextual reactions.
+- Progress-dependent dialogues.
+
+Create a reusable companion system.
+
+Turo must appear throughout the app rather than having a dedicated bottom navigation tab.
+
+Turo should be accessible through a floating companion button or contextual interaction where appropriate.
+
+Turo must interact with the player in:
+- Onboarding.
+- Home.
+- Lessons.
+- Puzzles.
+- Incorrect answers.
+- Correct answers.
+- Quests.
+- Achievements.
+- Unit completion.
+- Graduation.
+
+Build a structured dialogue system that supports branching conversations, predefined responses, context-aware reactions, and future AI integration.
+
+Use original dialogue. Do not copy dialogues from existing educational apps.
+
+---
+
+# 5. OPENING EXPERIENCE
+
+Create a cinematic app opening.
+
+The first screen must contain:
+- An atmospheric environment.
+- Turo present in the scene.
+- Animated background elements.
+- ThinkTuro logo placeholder.
+- A Start Adventure button.
+
+The player should not be forced to create an account before experiencing the app.
+
+The opening must be immersive, fast, and beautiful.
+
+Use smooth transitions from the opening screen into onboarding.
+
+---
+
+# 6. INTERACTIVE ONBOARDING
+
+Onboarding must feel like a conversation with Turo, not a registration form.
+
+Turo should introduce himself, ask questions one at a time, react to answers, and guide the player through a short story.
+
+Collect:
+
+- Player name.
+- Their reason for exploring AI.
+- Their current knowledge level.
+- Their interests.
+- Their preferred learning experience.
+
+Use choices and simple interactions.
+
+Possible dialogue:
+
+Turo:
+"Wait... you're the new explorer? Nobody told me we were getting a human. I would've cleaned this place."
+
+Turo:
+"Okay, before we open the portal, I need to know who I'm dealing with."
+
+Ask the player questions one at a time.
+
+Make Turo's dialogue change based on selected answers.
+
+At the end, Turo welcomes the player and introduces the first world.
+
+Save onboarding progress so the player doesn't have to repeat it after restarting the app.
+
+Include:
+- Guest mode.
+- Account mode.
+- Username.
+- Avatar selection or customization.
+- Local progress saving.
+
+Allow the user to continue as a guest and optionally create an account later.
+
+---
+
+# 7. MAIN NAVIGATION
+
+Use exactly four primary bottom-navigation sections:
+
+1. Home
+2. Worlds
+3. Quests
+4. Profile
+
+Do not add a separate Play tab.
+
+Do not add a separate Turo tab.
+
+Turo must be integrated throughout the application and accessible through contextual interactions.
+
+The bottom navigation should be visually premium, compact, intuitive, and optimized for mobile.
+
+---
+
+# 8. HOME — DAILY GAME HUB
+
+Home is where the player returns daily.
+
+Build a dynamic home screen with:
+
+- Personalized greeting.
+- Player avatar.
+- Turo's daily welcome.
+- Animated Turo companion.
+- Continue Adventure button.
+- Current chapter.
+- Current unit.
+- Learning progress.
+- XP and player level.
+- Streak counter.
+- Daily quests preview.
+- Daily reward.
+- Recent achievements.
+- Upcoming unlocks.
+- Events or challenges where available.
+
+The Continue Adventure button must take the player directly to their unfinished activity.
+
+Turo should have rotating dialogue based on:
+- Time of day.
+- Player progress.
+- Current chapter.
+- Streak.
+- Completed quests.
+- Recent achievements.
+
+Avoid repeating the same greeting constantly.
+
+The Home screen should prioritize continuing learning and provide a clear sense of what the player should do next.
+
+---
+
+# 9. WORLDS — THE COMPLETE LEARNING JOURNEY
+
+The Worlds section contains the complete educational journey.
+
+There must be exactly seven primary learning units.
+
+Each unit can contain a maximum of five chapters.
+
+Each chapter contains multiple learning activities, puzzles, interactive explanations, questions, and challenges.
+
+The learning system must be structured and progressive.
+
+The player should unlock chapters and worlds by completing previous requirements.
+
+Create a beautiful scrolling world map with:
+- Seven visually distinct worlds.
+- Level pathways.
+- Chapter nodes.
+- Locked and unlocked states.
+- Completed states.
+- Progress indicators.
+- Environmental animations.
+- Portal effects.
+- Rewards.
+- World completion effects.
+
+Do not create a boring list of courses.
+
+Make the Worlds section feel like an adventure map.
+
+## THE SEVEN UNITS
+
+### UNIT 1 — THE AI AWAKENING
+
+Topics:
+- What is Artificial Intelligence?
+- AI in everyday life.
+- AI vs ordinary software.
+- What machines can and cannot do.
+- AI misconceptions.
+- Basic examples of intelligent systems.
+
+Goal:
+The player understands what AI is and recognizes AI applications in daily life.
+
+### UNIT 2 — THE WORLD OF DATA
+
+Topics:
+- What is data?
+- Types of data.
+- Data collection.
+- Data quality.
+- Patterns.
+- Examples and labels.
+- Why data matters.
+- How data affects AI results.
+
+Goal:
+The player understands the role of data in AI and can recognize patterns and data-related problems.
+
+### UNIT 3 — MACHINE LEARNING
+
+Topics:
+- What machine learning is.
+- Learning from examples.
+- Training.
+- Predictions.
+- Features.
+- Labels.
+- Training data.
+- Testing data.
+- Errors.
+- Improving models.
+- Supervised learning.
+- Basic unsupervised learning concepts.
+
+Goal:
+The player understands how machine learning systems learn patterns from data.
+
+### UNIT 4 — INSIDE THE NEURAL NETWORK
+
+Topics:
+- Neurons as computational units.
+- Connections.
+- Layers.
+- Weights.
+- Signals.
+- Neural networks.
+- Deep learning.
+- How neural networks learn.
+- Why training takes time.
+- Basic neural network intuition.
+
+Goal:
+The player understands neural networks conceptually without requiring advanced mathematics.
+
+### UNIT 5 — THE GENERATIVE UNIVERSE
+
+Topics:
+- Generative AI.
+- Large language models.
+- Chatbots.
+- Text generation.
+- Image generation.
+- Prompting.
+- Context.
+- AI hallucinations.
+- AI limitations.
+- How to use generative AI responsibly.
+
+Goal:
+The player learns how generative AI works at a conceptual level and how to interact with it effectively.
+
+### UNIT 6 — AI CREATOR'S LAB
+
+Topics:
+- AI tools.
+- Prompt engineering.
+- AI-assisted creativity.
+- Building projects.
+- AI for productivity.
+- AI for research.
+- AI for coding.
+- AI project planning.
+- Experimentation.
+- Combining AI with human creativity.
+
+Goal:
+The player uses AI knowledge to design and build useful ideas.
+
+Include practical mini-projects and creative challenges.
+
+### UNIT 7 — THE FUTURE & FINAL QUEST
+
+Topics:
+- AI ethics.
+- Bias.
+- Privacy.
+- Responsible AI.
+- AI safety concepts.
+- Human decision-making.
+- AI limitations.
+- Future AI possibilities.
+- AI and society.
+- Final comprehensive challenge.
+
+Goal:
+The player understands responsible AI use and can apply the knowledge acquired throughout the journey.
+
+At the end of this unit, unlock the final quest and graduation experience.
+
+---
+
+# 10. CHAPTER STRUCTURE
+
+Each unit has a maximum of five chapters.
+
+Build a reusable chapter system.
+
+Every chapter should contain a combination of:
+
+1. Story introduction.
+2. Turo dialogue.
+3. Learning content.
+4. Interactive explanation.
+5. Puzzle.
+6. Mini-game or activity.
+7. Knowledge check.
+8. Final challenge.
+9. Chapter completion reward.
+
+Do not make every chapter identical.
+
+Vary activities to prevent repetition.
+
+Possible chapter activities:
+- Multiple-choice puzzles.
+- Drag-and-drop sorting.
+- Pattern recognition.
+- True or false.
+- Scenario-based decisions.
+- Matching pairs.
+- Sequence puzzles.
+- Interactive simulations.
+- Find-the-error challenges.
+- Data classification.
+- Prediction challenges.
+- Build-a-solution activities.
+- Memory challenges.
+- Mini boss battles.
+
+Each chapter must teach a genuine concept.
+
+The app must explain why an answer is correct or incorrect.
+
+Do not use meaningless questions just to award XP.
+
+---
+
+# 11. LEARNING EXPERIENCE
+
+The learning interface must be extremely readable and mobile-friendly.
+
+Use:
+- Clear typography.
+- Short paragraphs.
+- Simple English.
+- Interesting illustrations.
+- Interactive diagrams.
+- Visual examples.
+- Small learning chunks.
+- Animated explanations where appropriate.
+
+Avoid:
+- Massive blocks of text.
+- Academic jargon without explanation.
+- Long boring lectures.
+- Unnecessary video dependence.
+- Repetitive quizzes.
+- Unexplained technical terms.
+
+Explain difficult concepts using:
+- Everyday examples.
+- Analogies.
+- Simple demonstrations.
+- Interactive visualizations.
+
+Each learning activity should be short enough to maintain attention, but contain meaningful information.
+
+The player should genuinely understand the concepts, not simply memorize answers.
+
+---
+
+# 12. WRONG ANSWERS — TURO REACTIONS
+
+Incorrect answers must not simply display "Wrong."
+
+Turo must react with original humorous dialogue.
+
+Examples:
+
+"Interesting... very interesting. Incorrect, but interesting. Let's investigate before your brain files a complaint."
+
+"Okay, that wasn't quite it. My confidence was impressive, though. Unfortunately, my confidence is not the answer."
+
+"Not quite! Even my circuits need a second attempt sometimes."
+
+"Hold on. Let's break this down before both of us become confused."
+
+After a wrong answer:
+- Show a gentle visual reaction.
+- Turo reacts.
+- Explain the concept.
+- Provide a hint when appropriate.
+- Allow another attempt or follow-up challenge.
+- Preserve progress.
+
+Never humiliate the player.
+
+Use a variety of dialogues and avoid repeating the same joke excessively.
+
+---
+
+# 13. CORRECT ANSWERS & REWARDS
+
+When the player answers correctly:
+
+- Turo celebrates.
+- Correct-answer animation plays.
+- XP is awarded.
+- Progress updates.
+- The player receives an explanation.
+- Continue button appears.
+
+Example dialogue:
+
+"LET'S GOOO! You got it! My circuits are doing something that I believe humans call excitement."
+
+Rewards must feel satisfying but not excessive.
+
+Use:
+- XP.
+- Level progression.
+- Coins or collectible currency if implemented meaningfully.
+- Badges.
+- Cosmetics.
+- Chapter completion rewards.
+- Unit completion rewards.
+
+All rewards must correspond to real activities.
+
+---
+
+# 14. QUESTS SECTION
+
+The Quests section replaces the separate Play tab.
+
+It must contain:
+
+## DAILY QUESTS
+
+Short tasks that refresh daily.
+
+Examples:
+- Complete two learning activities.
+- Solve three puzzles.
+- Earn 100 XP.
+- Complete today's chapter.
+- Explore a new concept.
+
+## WEEKLY QUESTS
+
+Longer challenges.
+
+Examples:
+- Complete five chapters this week.
+- Solve 20 puzzles.
+- Complete an entire unit.
+- Maintain your learning streak.
+
+## ACHIEVEMENTS
+
+Permanent achievements.
+
+Examples:
+- First Brainwave.
+- Puzzle Master.
+- Data Detective.
+- Seven-Day Explorer.
+- Turo's Best Friend.
+- World Explorer.
+- Neural Network Navigator.
+- Generative Genius.
+- Seven Worlds Conquered.
+- AI Explorer Master.
+
+## MILESTONES
+
+Examples:
+- First chapter completed.
+- First unit completed.
+- 100 puzzles solved.
+- 1,000 XP earned.
+- All seven units completed.
+
+## SPECIAL CHALLENGES
+
+Temporary challenges and events.
+
+## REWARDS
+
+Collect:
+- XP.
+- Badges.
+- Cosmetics.
+- Turo expressions.
+- Character accessories.
+- Unlockable items.
+
+Make the Quests interface attractive and interactive.
+
+Daily and weekly quests may expire or refresh.
+
+Achievements must never disappear after being earned.
+
+Do not punish users for missing a day.
+
+---
+
+# 15. STREAK SYSTEM
+
+Implement a fair learning streak system.
+
+- A streak is based on completing a meaningful learning activity.
+- Show the current streak.
+- Show streak history.
+- Display daily progress.
+- Provide gentle reminders within the app.
+- Reward milestones.
+- Do not shame the player for missing days.
+- Do not create manipulative or guilt-inducing messages.
+- Avoid fake countdowns or misleading urgency.
+
+Examples of milestone rewards:
+- 3-day streak.
+- 7-day streak.
+- 14-day streak.
+- 30-day streak.
+
+Streak calculations must use dates and appropriate timezone handling.
+
+---
+
+# 16. MINI-GAMES
+
+Mini-games should be integrated inside chapters and learning activities, not placed in a separate navigation tab.
+
+Create a reusable mini-game engine and support different types.
+
+## TRAIN TURO
+
+The player provides examples and teaches Turo to recognize patterns.
+
+## DATA DETECTIVE
+
+Find patterns, investigate clues, classify information, and solve data mysteries.
+
+## SPOT THE AI
+
+Identify which systems use AI and which follow ordinary fixed rules.
+
+## PROMPT LAB
+
+Complete creative challenges by writing and improving prompts.
+
+## MODEL RESCUE
+
+Identify why a model makes incorrect predictions and improve its training examples.
+
+## BOSS CHALLENGES
+
+Combine concepts from multiple chapters into a larger challenge.
+
+Mini-games must actually function.
+
+Do not simply create cards with game names and pretend the games exist.
+
+Build working gameplay mechanics and score tracking.
+
+---
+
+# 17. TURO COMPANION SYSTEM
+
+Turo should be accessible through a contextual floating button or character interaction.
+
+Create a companion dialogue interface that can:
+
+- Greet the player.
+- Give hints.
+- Explain lessons.
+- Discuss AI concepts.
+- React to player achievements.
+- Make jokes.
+- Respond to contextual questions.
+- Give encouragement.
+- Help when the player struggles.
+
+Use structured dialogue and scripted interactions initially.
+
+Prepare an AI-powered conversation mode for later integration.
+
+When using AI:
+- Provide appropriate learning context.
+- Keep answers understandable for students.
+- Do not expose credentials.
+- Prevent unnecessary API usage.
+- Include safety and age-appropriate behavior.
+- Do not fabricate course progress.
+- Do not allow AI to award XP or achievements independently of verified game logic.
+
+Turo must have a consistent personality.
+
+---
+
+# 18. PLAYER PROFILE
+
+Build a premium player profile screen.
+
+Include:
+- Username.
+- Avatar.
+- Avatar customization.
+- Player level.
+- Total XP.
+- XP progress to the next level.
+- Current streak.
+- Units completed.
+- Chapters completed.
+- Puzzles solved.
+- Learning statistics.
+- Achievements.
+- Badges.
+- Rewards.
+- Certificates.
+- Settings.
+
+Show player progression visually.
+
+Create a meaningful achievement gallery and certificate collection.
+
+---
+
+# 19. XP & LEVEL SYSTEM
+
+Implement a reusable progression system.
+
+Example XP rewards:
+- Completing a learning activity.
+- Solving a puzzle.
+- Completing a chapter.
+- Completing a unit.
+- Completing a quest.
+- Achieving milestones.
+
+Use configurable XP values.
+
+Create a balanced level progression.
+
+Display:
+- Current level.
+- Total XP.
+- XP needed for the next level.
+- Progress bar.
+- Level-up animation.
+
+Avoid reward duplication.
+
+The same activity should not be exploited to repeatedly claim one-time rewards.
+
+Store rewards and completion records.
+
+Progression must be based on actual completion state.
+
+---
+
+# 20. FINAL QUEST & GRADUATION
+
+The final quest becomes available only after the player completes all seven units and all required learning activities.
+
+Create a unique final experience.
+
+The final quest should:
+- Combine concepts from all seven units.
+- Include several challenges.
+- Require actual understanding.
+- Have a unique environment.
+- Include a boss-style challenge.
+- Have an ending sequence.
+
+After completion:
+
+1. Stop ordinary gameplay.
+2. Show a cinematic transition.
+3. Light up all seven worlds.
+4. Show Turo entering the scene.
+5. Play Turo's final dialogue.
+6. Celebrate the player's progress.
+7. Display graduation.
+8. Generate a personalized certificate.
+9. Unlock the next learning phase.
+
+Do not make graduation a normal popup.
+
+Create a dedicated graduation scene with animations, visual effects, celebration, and a meaningful ending.
+
+## TURO'S FINAL DIALOGUE
+
+Use original dialogue with this emotional direction:
+
+"Wait... is that it? We actually did it?"
+
+"We explored every world, solved every puzzle, and learned things I didn't think we'd discover when you first arrived."
+
+"I remember when this all started. You barely knew where to begin."
+
+"Look at you now."
+
+"You completed the journey. But that doesn't mean your adventure is over."
+
+"You've learned how AI works. Now you get to decide what you'll do with it."
+
+"I'm proud of you, Explorer. You did it."
+
+Keep the dialogue natural and cinematic. Allow it to appear gradually, with Turo's expressions changing during the scene.
+
+---
+
+# 21. PERSONALIZED CERTIFICATE GENERATION
+
+Certificates must be generated automatically.
+
+I will provide my own ThinkTuro certificate background/template design later if needed. Until I provide it, create a temporary elegant placeholder template that can be replaced easily without modifying the certificate-generation system.
+
+When a player completes graduation, generate a personalized certificate containing:
+
+- Student's name.
+- ThinkTuro branding.
+- Certificate title.
+- Course name.
+- Achievement.
+- Completion date.
+- Unique certificate ID.
+- Optional verification QR code.
+
+Course title:
+
+"Artificial Intelligence Learning Adventure"
+
+Achievement:
+
+"AI Explorer — Journey Completed"
+
+Certificate title:
+
+"Certificate of Completion"
+
+The certificate must be generated as an actual downloadable image, preferably high-resolution PNG.
+
+The certificate system must:
+
+1. Verify the player's completed course requirements.
+2. Retrieve the player's display name.
+3. Generate a unique certificate ID.
+4. Get the completion date.
+5. Load the certificate template.
+6. Overlay text at accurate coordinates.
+7. Generate the final PNG.
+8. Allow the player to view it.
+9. Allow the player to download or share it.
+10. Save the certificate record to the user's profile.
+
+The player must not be able to generate a legitimate certificate without completing the course requirements.
+
+Do not falsely represent ThinkTuro certificates as accredited degrees or professional qualifications.
+
+---
+
+# 22. POST-GRADUATION EXPERIENCE
+
+Graduation is not the end of the application.
+
+After graduation, unlock:
+
+## AI CREATOR ERA
+
+A new progression area focused on applying AI knowledge.
+
+Potential content:
+- Creative AI projects.
+- Prompt challenges.
+- AI project ideas.
+- Practical experiments.
+- Guided building missions.
+- Problem-solving challenges.
+- Advanced learning pathways.
+
+Turo introduces the new phase:
+
+"You've learned how AI works. Now let's see what you can build with it."
+
+Design the architecture so additional courses and learning paths can be added later.
+
+---
+
+# 23. FIREBASE INTEGRATION
+
+Firebase must be connected properly.
+
+Use Firebase as the backend for persistent player data and synchronization.
+
+## FIREBASE AUTHENTICATION
+
+Support:
+- Guest mode.
+- Google sign-in where available.
+- Optional account creation.
+- Account upgrade from guest.
+- Persistent login.
+- Sign-out.
+- Account recovery where supported.
+
+Do not force account creation before onboarding.
+
+## FIRESTORE
+
+Create a sensible scalable structure for:
+
+- User profiles.
+- Player settings.
+- Onboarding.
+- XP.
+- Levels.
+- Unit progress.
+- Chapter progress.
+- Activity progress.
+- Puzzle completion.
+- Quest progress.
+- Streaks.
+- Achievements.
+- Rewards.
+- Certificates.
+- Unlocks.
+
+Use structured data.
+
+Avoid unnecessarily duplicating the same information.
+
+## CLOUD SYNCHRONIZATION
+
+Support:
+- Progress persistence.
+- Device synchronization when authenticated.
+- Local caching.
+- Offline learning where possible.
+- Synchronization after reconnecting.
+- Guest progress.
+- Account migration from guest.
+
+## FIREBASE SECURITY
+
+Implement secure Firestore rules.
+
+Users must only access their own private player data.
+
+Do not allow users to freely modify:
+- XP.
+- Level.
+- Achievement completion.
+- Certificate eligibility.
+- Quest rewards.
+- Completion records.
+
+Use server-side validation or trusted logic for sensitive progression and reward claims where necessary.
+
+Do not expose Firebase Admin credentials, private API keys, secrets, or privileged access.
+
+Never claim Firebase is connected unless the actual connection has been completed and verified.
+
+If Firebase setup requires my action:
+- Tell me which Firebase project to select.
+- Tell me which permissions are needed.
+- Tell me what configuration is required.
+- Continue developing the app with a clearly defined Firebase integration layer.
+
+Use a sensible Firebase region appropriate for the intended users and explain any permanent configuration decisions before creating irreversible resources.
+
+---
+
+# 24. DATA MODEL
+
+Design a structured, scalable data model.
+
+Suggested entities:
+
+USER
+- userId
+- displayName
+- avatar
+- createdAt
+- level
+- xp
+- streak
+- lastLearningDate
+- settings
+
+PROGRESS
+
+- unitId
+- completedChapters
+- unlockedChapters
+- completedActivities
+- progressPercentage
+- completionTimestamp
+
+QUEST
+
+- questId
+- questType
+- progress
+- target
+- rewardXP
+- status
+- expirationDate
+
+ACHIEVEMENT
+
+- achievementId
+- unlockedAt
+- claimStatus
+
+CERTIFICATE
+
+- certificateId
+- userId
+- courseName
+- completionDate
+- verificationStatus
+- imageReference
+
+Use appropriate Firestore structures rather than blindly copying this example.
+
+Ensure proper data validation.
+
+---
+
+# 25. SETTINGS
+
+Create a proper settings page.
+
+Include:
+- Sound toggle.
+- Music toggle.
+- Animation preferences.
+- Notifications preferences.
+- Account management.
+- Privacy.
+- Language options architecture.
+- About ThinkTuro.
+- App version.
+- Logout.
+- Delete account if authenticated, with proper confirmation and backend handling.
+
+Avoid exposing settings that do not actually work.
+
+---
+
+# 26. ACCESSIBILITY & USER EXPERIENCE
+
+The app is designed for students and young learners.
+
+Ensure:
+- Readable text.
+- Adequate contrast.
+- Comfortable touch targets.
+- Simple language.
+- Age-appropriate dialogue.
+- Non-punitive feedback.
+- No shaming for mistakes.
+- No manipulative streak mechanics.
+- No unnecessary data collection.
+- Clear navigation.
+- Reduced-motion options where feasible.
+
+---
+
+# 27. CONTENT QUALITY
+
+Do not generate repetitive, shallow, or fake lessons.
+
+Every lesson must:
+- Teach something real.
+- Have a learning objective.
+- Explain the concept.
+- Provide an example.
+- Include an interactive activity.
+- Have feedback.
+- Track actual completion.
+
+Content should be understandable to beginners while still teaching accurate AI concepts.
+
+Use original educational content.
+
+Avoid misconceptions such as claiming every automated system is AI or that neural networks literally think like human brains.
+
+Build a curriculum progression that makes conceptual sense.
+
+---
+
+# 28. PERFORMANCE
+
+The app must run smoothly on ordinary Android phones.
+
+Optimize:
+- Images.
+- Animations.
+- UI rendering.
+- Loading times.
+- Navigation.
+- Data fetching.
+- Memory usage.
+
+Avoid unnecessarily heavy 3D scenes if they cause performance issues.
+
+Use lightweight animations and carefully optimized assets.
+
+Do not make every screen depend on a large video or expensive 3D renderer.
+
+Provide fallback visuals where necessary.
+
+---
+
+# 29. DEVELOPMENT REQUIREMENTS
+
+Build the complete application systematically.
+
+Do not stop after:
+- Creating a landing page.
+- Creating a static mockup.
+- Writing a README.
+- Designing a database schema.
+- Showing a preview of an app that does not work.
+
+Actually implement the screens, interactions, navigation, learning engine, game systems, data persistence and Firebase integration.
+
+Use reusable components.
+
+Keep course content separate from UI code.
+
+Use clear file organization.
+
+Implement loading, error, empty, locked, unlocked, completed and offline states.
+
+Make every visible button functional.
+
+Do not leave placeholder buttons pretending to be complete features.
+
+Do not silently omit requirements.
+
+If a feature cannot be implemented in the current environment, explain the limitation and implement the best practical alternative.
+
+---
+
+# 30. BUILD ORDER
+
+Execute the development in the following order while maintaining one coherent application.
+
+STAGE 1:
+- Project setup.
+- Design system.
+- Opening screen.
+- Onboarding.
+- Main navigation.
+- Home.
+- Worlds map.
+- Quests.
+- Profile.
+- Turo companion.
+
+STAGE 2:
+- Learning engine.
+- Seven units.
+- Chapter system.
+- Interactive activities.
+- Puzzle engine.
+- Answer feedback.
+- XP.
+- Level progression.
+- Unlocking.
+
+STAGE 3:
+- Daily quests.
+- Weekly quests.
+- Achievements.
+- Streaks.
+- Rewards.
+- Mini-games.
+- Special challenges.
+
+STAGE 4:
+- Final quest.
+- Graduation ceremony.
+- Certificate generation.
+- AI Creator Era.
+
+STAGE 5:
+- Firebase Authentication.
+- Firestore.
+- Cloud synchronization.
+- Secure progression.
+- Storage where necessary.
+- Testing and debugging.
+
+This is a development order, not permission to omit later stages.
+
+Maintain a checklist of completed and incomplete requirements.
+
+---
+
+# 31. FINAL QUALITY STANDARD
+
+The final ThinkTuro application must:
+
+- Look like a premium adventure game.
+- Have a distinctive original visual identity.
+- Have four working navigation sections.
+- Have functioning onboarding.
+- Have an interactive Turo companion.
+- Have seven learning units.
+- Have no more than five chapters per unit.
+- Have a functional lesson and activity system.
+- Have real puzzles.
+- Have working mini-games.
+- Have correct and incorrect answer reactions.
+- Have meaningful explanations.
+- Have functional XP and levels.
+- Have quests.
+- Have achievements.
+- Have streaks.
+- Have rewards.
+- Have a working player profile.
+- Have persistent progress.
+- Integrate Firebase correctly.
+- Have a final quest.
+- Have a graduation ceremony.
+- Generate personalized certificates.
+- Unlock post-graduation content.
+
+Do not simplify the product into a generic educational dashboard.
+
+Do not copy another app.
+
+Do not generate an artificial logo. I will provide the official ThinkTuro logo later.
+
+Build ThinkTuro as an original, complete, maintainable, functional educational adventure game.
+
+Begin implementing the project now.

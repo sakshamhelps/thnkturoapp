@@ -1,0 +1,301 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isFounderToken() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             (request.auth.token.email == 'ytsaksham76@gmail.com' ||
+              request.auth.token.email == 'mehrasakshamofficial@gmail.com');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidStringList(listVal, maxLen) {
+      return listVal is list &&
+             listVal.size() <= maxLen &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 30 &&
+             data.avatarId in ['astro', 'spark', 'nebula', 'circuit', 'nova', 'scholar'] &&
+             data.accentColorId in ['cyan', 'amber', 'teal', 'violet', 'coral'] &&
+             (!('learningGoal' in data) || (data.learningGoal is string && data.learningGoal.size() <= 120)) &&
+             (!('knowledgeLevel' in data) || (data.knowledgeLevel is string && data.knowledgeLevel.size() <= 80)) &&
+             (!('interestArea' in data) || (data.interestArea is string && data.interestArea.size() <= 100)) &&
+             (!('learningStyle' in data) || (data.learningStyle is string && data.learningStyle.size() <= 100)) &&
+             data.onboardingCompleted is bool &&
+             data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+             data.level is int && data.level >= 1 && data.level <= 100 &&
+             data.stardust is int && data.stardust >= 0 && data.stardust <= 1000000 &&
+             (!('hearts' in data) || (data.hearts is int && data.hearts >= 0 && data.hearts <= 5)) &&
+             (!('unlockedUpToUnitIndex' in data) || (data.unlockedUpToUnitIndex is int && data.unlockedUpToUnitIndex >= 0 && data.unlockedUpToUnitIndex <= 11)) &&
+             data.streakCount is int && data.streakCount >= 0 && data.streakCount <= 10000 &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             data.lastLearningDate is string && data.lastLearningDate.size() <= 20 &&
+             data.lastDailyRewardDate is string && data.lastDailyRewardDate.size() <= 20 &&
+             isValidStringList(data.streakHistory, 90) &&
+             isValidStringList(data.completedActivities, 2000) &&
+             isValidStringList(data.completedChapters, 300) &&
+             isValidStringList(data.completedUnits, 12) &&
+             data.puzzlesSolved is int && data.puzzlesSolved >= 0 && data.puzzlesSolved <= 50000 &&
+             data.miniGamesWon is int && data.miniGamesWon >= 0 && data.miniGamesWon <= 50000 &&
+             data.finalQuestCompleted is bool &&
+             data.graduated is bool &&
+             data.creatorEraUnlocked is bool &&
+             (!data.graduated || (data.completedUnits.size() == 12 && data.finalQuestCompleted == true)) &&
+             (!data.creatorEraUnlocked || data.graduated == true) &&
+             data.soundEnabled is bool &&
+             data.musicEnabled is bool &&
+             data.reducedMotion is bool &&
+             data.notificationsEnabled is bool &&
+             data.languageCode is string && data.languageCode.size() >= 2 && data.languageCode.size() <= 10 &&
+             isValidStringList(data.unlockedAccessories, 30) &&
+             data.equippedAccessory is string && data.equippedAccessory.size() <= 40;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 30 &&
+             data.avatarId in ['astro', 'spark', 'nebula', 'circuit', 'nova', 'scholar'] &&
+             data.accentColorId in ['cyan', 'amber', 'teal', 'violet', 'coral'] &&
+             data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+             data.level is int && data.level >= 1 && data.level <= 100 &&
+             data.streakCount is int && data.streakCount >= 0 && data.streakCount <= 10000 &&
+             data.founder is bool &&
+             (!data.founder || isFounderToken());
+    }
+
+    function isValidQuest(data, userId) {
+      return data.userId == userId &&
+             isValidId(data.questId) &&
+             data.questType in ['DAILY', 'WEEKLY', 'MILESTONE', 'SPECIAL'] &&
+             data.progress is int && data.progress >= 0 && data.progress <= 100000 &&
+             data.target is int && data.target >= 1 && data.target <= 100000 &&
+             data.rewardXp is int && data.rewardXp >= 0 && data.rewardXp <= 5000 &&
+             data.rewardStardust is int && data.rewardStardust >= 0 && data.rewardStardust <= 2000 &&
+             data.claimed is bool &&
+             data.periodKey is string && data.periodKey.size() >= 1 && data.periodKey.size() <= 30;
+    }
+
+    function isValidAchievement(data, userId) {
+      return data.userId == userId &&
+             isValidId(data.achievementId) &&
+             data.unlockedDateKey is string && data.unlockedDateKey.size() >= 1 && data.unlockedDateKey.size() <= 30 &&
+             data.claimed is bool;
+    }
+
+    function isValidCertificate(data, userId) {
+      return data.userId == userId &&
+             data.certificateNumber is string && data.certificateNumber.size() >= 6 && data.certificateNumber.size() <= 40 &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 50 &&
+             data.courseTitle == 'Artificial Intelligence Learning Adventure' &&
+             data.achievementTitle == 'AI Explorer — Journey Completed' &&
+             data.completionDateDisplay is string && data.completionDateDisplay.size() >= 4 && data.completionDateDisplay.size() <= 40 &&
+             data.verificationCode is string && data.verificationCode.size() >= 6 && data.verificationCode.size() <= 64 &&
+             data.verified == true;
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn();
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'avatarId', 'accentColorId',
+                         'xp', 'level', 'streakCount', 'founder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'avatarId', 'accentColorId',
+                         'xp', 'level', 'streakCount', 'founder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidLeaderboardEntry(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidLeaderboardEntry(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().xp >= existing().xp &&
+                       (incoming().xp - existing().xp) <= 5000 &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'avatarId', 'accentColorId',
+                         'xp', 'level', 'streakCount', 'founder', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'avatarId', 'accentColorId',
+                         'onboardingCompleted', 'xp', 'level', 'stardust',
+                         'streakCount', 'longestStreak', 'lastLearningDate', 'lastDailyRewardDate',
+                         'streakHistory', 'completedActivities', 'completedChapters', 'completedUnits',
+                         'puzzlesSolved', 'miniGamesWon', 'finalQuestCompleted', 'graduated', 'creatorEraUnlocked',
+                         'soundEnabled', 'musicEnabled', 'reducedMotion', 'notificationsEnabled', 'languageCode',
+                         'unlockedAccessories', 'equippedAccessory', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'avatarId', 'accentColorId',
+                         'learningGoal', 'knowledgeLevel', 'interestArea', 'learningStyle',
+                         'onboardingCompleted', 'xp', 'level', 'stardust', 'hearts', 'unlockedUpToUnitIndex',
+                         'streakCount', 'longestStreak', 'lastLearningDate', 'lastDailyRewardDate',
+                         'streakHistory', 'completedActivities', 'completedChapters', 'completedUnits',
+                         'puzzlesSolved', 'miniGamesWon', 'finalQuestCompleted', 'graduated', 'creatorEraUnlocked',
+                         'soundEnabled', 'musicEnabled', 'reducedMotion', 'notificationsEnabled', 'languageCode',
+                         'unlockedAccessories', 'equippedAccessory', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().xp >= existing().xp &&
+                       (incoming().xp - existing().xp) <= 5000 &&
+                       incoming().level >= existing().level &&
+                       incoming().puzzlesSolved >= existing().puzzlesSolved &&
+                       incoming().miniGamesWon >= existing().miniGamesWon &&
+                       (!existing().graduated || incoming().graduated == true) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'avatarId', 'accentColorId',
+                         'learningGoal', 'knowledgeLevel', 'interestArea', 'learningStyle',
+                         'onboardingCompleted', 'xp', 'level', 'stardust', 'hearts', 'unlockedUpToUnitIndex',
+                         'streakCount', 'longestStreak', 'lastLearningDate', 'lastDailyRewardDate',
+                         'streakHistory', 'completedActivities', 'completedChapters', 'completedUnits',
+                         'puzzlesSolved', 'miniGamesWon', 'finalQuestCompleted', 'graduated', 'creatorEraUnlocked',
+                         'soundEnabled', 'musicEnabled', 'reducedMotion', 'notificationsEnabled', 'languageCode',
+                         'unlockedAccessories', 'equippedAccessory', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /quests/{questId} {
+        allow get: if isOwner(userId) && isValidId(questId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(questId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'questId', 'questType', 'progress', 'target',
+                           'rewardXp', 'rewardStardust', 'claimed', 'periodKey', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'questId', 'questType', 'progress', 'target',
+                           'rewardXp', 'rewardStardust', 'claimed', 'periodKey', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidQuest(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(questId) &&
+                         isValidQuest(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().questId == existing().questId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         (!existing().claimed || incoming().claimed == true) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'questType', 'progress', 'target', 'rewardXp', 'rewardStardust', 'claimed', 'periodKey', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(questId);
+      }
+
+      match /achievements/{achievementId} {
+        allow get: if isOwner(userId) && isValidId(achievementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(achievementId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'achievementId', 'unlockedDateKey', 'claimed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'achievementId', 'unlockedDateKey', 'claimed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidAchievement(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(achievementId) &&
+                         isValidAchievement(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().achievementId == existing().achievementId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         (!existing().claimed || incoming().claimed == true) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['claimed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(achievementId);
+      }
+
+      match /certificates/{certificateId} {
+        allow get: if isOwner(userId) && isValidId(certificateId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(certificateId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'certificateNumber', 'studentName', 'courseTitle',
+                           'achievementTitle', 'completionDateDisplay', 'verificationCode',
+                           'verified', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'certificateNumber', 'studentName', 'courseTitle',
+                           'achievementTitle', 'completionDateDisplay', 'verificationCode',
+                           'verified', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidCertificate(incoming(), userId) &&
+                         exists(/databases/$(database)/documents/users/$(userId)) &&
+                         get(/databases/$(database)/documents/users/$(userId)).data.graduated == true &&
+                         get(/databases/$(database)/documents/users/$(userId)).data.completedUnits.size() == 12;
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(certificateId);
+      }
+    }
+  }
+}

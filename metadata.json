@@ -1,0 +1,6 @@
+{
+  "name": "ThinkTuro",
+  "description": "An interactive AI learning adventure game with Turo the robot companion, seven playable worlds, puzzles, mini-games, quests, and personalized certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

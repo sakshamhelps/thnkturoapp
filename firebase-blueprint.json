@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player identity, progression, streak, hearts, unit-jump unlock state, settings, and curriculum completion state for ThinkTuro.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase UID matching the document ID." },
+        "displayName": { "type": "string", "description": "Explorer display name (1-30 chars)." },
+        "avatarId": { "type": "string", "enum": ["astro", "spark", "nebula", "circuit", "nova", "scholar"] },
+        "accentColorId": { "type": "string", "enum": ["cyan", "amber", "teal", "violet", "coral"] },
+        "learningGoal": { "type": "string" },
+        "knowledgeLevel": { "type": "string" },
+        "interestArea": { "type": "string" },
+        "learningStyle": { "type": "string" },
+        "onboardingCompleted": { "type": "boolean" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "stardust": { "type": "integer" },
+        "hearts": { "type": "integer" },
+        "unlockedUpToUnitIndex": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastLearningDate": { "type": "string" },
+        "lastDailyRewardDate": { "type": "string" },
+        "streakHistory": { "type": "array" },
+        "completedActivities": { "type": "array" },
+        "completedChapters": { "type": "array" },
+        "completedUnits": { "type": "array" },
+        "puzzlesSolved": { "type": "integer" },
+        "miniGamesWon": { "type": "integer" },
+        "finalQuestCompleted": { "type": "boolean" },
+        "graduated": { "type": "boolean" },
+        "creatorEraUnlocked": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "musicEnabled": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "languageCode": { "type": "string" },
+        "unlockedAccessories": { "type": "array" },
+        "equippedAccessory": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "avatarId", "accentColorId",
+        "onboardingCompleted", "xp", "level", "stardust",
+        "streakCount", "longestStreak", "lastLearningDate", "lastDailyRewardDate",
+        "streakHistory", "completedActivities", "completedChapters", "completedUnits",
+        "puzzlesSolved", "miniGamesWon", "finalQuestCompleted", "graduated", "creatorEraUnlocked",
+        "soundEnabled", "musicEnabled", "reducedMotion", "notificationsEnabled", "languageCode",
+        "unlockedAccessories", "equippedAccessory", "createdAt", "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable (to signed-in users) real-user league standings entry with zero PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarId": { "type": "string", "enum": ["astro", "spark", "nebula", "circuit", "nova", "scholar"] },
+        "accentColorId": { "type": "string", "enum": ["cyan", "amber", "teal", "violet", "coral"] },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "founder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "avatarId", "accentColorId",
+        "xp", "level", "streakCount", "founder", "createdAt", "updatedAt"
+      ]
+    },
+    "QuestProgress": {
+      "title": "QuestProgress",
+      "description": "Tracks daily, weekly, milestone, and special challenge quest progress and claim status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questId": { "type": "string" },
+        "questType": { "type": "string", "enum": ["DAILY", "WEEKLY", "MILESTONE", "SPECIAL"] },
+        "progress": { "type": "integer" },
+        "target": { "type": "integer" },
+        "rewardXp": { "type": "integer" },
+        "rewardStardust": { "type": "integer" },
+        "claimed": { "type": "boolean" },
+        "periodKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "questId", "questType", "progress", "target",
+        "rewardXp", "rewardStardust", "claimed", "periodKey", "createdAt", "updatedAt"
+      ]
+    },
+    "AchievementRecord": {
+      "title": "AchievementRecord",
+      "description": "Permanent unlocked achievements for a player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "unlockedDateKey": { "type": "string" },
+        "claimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementId", "unlockedDateKey", "claimed", "createdAt", "updatedAt"]
+    },
+    "CertificateRecord": {
+      "title": "CertificateRecord",
+      "description": "Verified graduation certificate issued only after completing all 12 units and the Final Quest.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "certificateNumber": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "achievementTitle": { "type": "string" },
+        "completionDateDisplay": { "type": "string" },
+        "verificationCode": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "certificateNumber", "studentName", "courseTitle",
+        "achievementTitle", "completionDateDisplay", "verificationCode",
+        "verified", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profile, progression, streaks, and completed curriculum state."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Real-user public league standings sorted by XP."
+    },
+    "/users/{userId}/quests/{questId}": {
+      "schema": { "$ref": "#/entities/QuestProgress" },
+      "description": "Player quest progress and reward claim tracking."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementRecord" },
+      "description": "Permanent unlocked achievements."
+    },
+    "/users/{userId}/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/CertificateRecord" },
+      "description": "Graduation certificates gated by course completion."
+    }
+  }
+}

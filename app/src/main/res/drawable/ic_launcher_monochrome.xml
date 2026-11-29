@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Antenna cross/star -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M51.5,24h5v4h3v4h-3v4h-5v-4h-3v-4h3z" />
+    <!-- Antenna stem -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M53,35h2v5h-2z" />
+    <!-- Mascot spirit silhouette -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M54,39 C43,39 36,47 36,57 L31,63 C29,65 31,68 34,67 L37,65 L37,74 C37,78 41,80 44,77 C47,75 50,79 54,79 C58,79 61,75 64,77 C67,80 71,78 71,74 L71,65 L74,67 C77,68 79,65 77,63 L72,57 C72,47 65,39 54,39 Z" />
+</vector>
